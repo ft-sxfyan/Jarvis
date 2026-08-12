@@ -14,6 +14,10 @@ app = FastAPI(
     description="Asynchronous voice orchestration backend for Jarvis iOS client."
 )
 
+@app.get("/")
+def read_root():
+    return {"message": "Server is running smoothly!"}
+
 # Enable CORS for mobile application connections
 app.add_middleware(
     CORSMiddleware,
